@@ -1,23 +1,32 @@
-import SwiftCompilerPlugin
-import SwiftSyntaxMacros
+#if MacroRouting
+    import SwiftCompilerPlugin
+    import SwiftSyntaxMacros
 
-@main
-struct VaporMacrosPlugin: CompilerPlugin {
-    let providingMacros: [any Macro.Type] = [
-        ControllerMacro.self,
-        HTTPGetMacro.self,
-        HTTPPutMacro.self,
-        HTTPPostMacro.self,
-        HTTPDeleteMacro.self,
-        HTTPPatchMacro.self,
-        HTTPMethodMacro.self,
-        FreestandingGetMacro.self,
-        FreestandingPostMacro.self,
-        FreestandingPutMacro.self,
-        FreestandingDeleteMacro.self,
-        FreestandingPatchMacro.self,
-        FreestandingHTTPMethodMacro.self,
-        AuthMiddlewareMacro.self,
-        FreestandingMiddlewareMacro.self,
-    ]
-}
+    @main
+    struct VaporMacrosPlugin: CompilerPlugin {
+        let providingMacros: [any Macro.Type] = [
+            ControllerMacro.self,
+            HTTPGetMacro.self,
+            HTTPPutMacro.self,
+            HTTPPostMacro.self,
+            HTTPDeleteMacro.self,
+            HTTPPatchMacro.self,
+            HTTPMethodMacro.self,
+            FreestandingGetMacro.self,
+            FreestandingPostMacro.self,
+            FreestandingPutMacro.self,
+            FreestandingDeleteMacro.self,
+            FreestandingPatchMacro.self,
+            FreestandingHTTPMethodMacro.self,
+            AuthMiddlewareMacro.self,
+            FreestandingMiddlewareMacro.self,
+        ]
+    }
+#else
+    @main
+    struct VaporMacrosPlugin {}
+
+    extension VaporMacrosPlugin {
+        static func main() {}
+    }
+#endif

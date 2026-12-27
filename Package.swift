@@ -165,12 +165,12 @@ let package = Package(
         .macro(
             name: "VaporMacrosPlugin",
             dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-                .product(name: "HTTPTypes", package: "swift-http-types"),
-                .product(name: "Algorithms", package: "swift-algorithms"),
+                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["MacroRouting"])),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax", condition: .when(traits: ["MacroRouting"])),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax", condition: .when(traits: ["MacroRouting"])),
+                .product(name: "SwiftSyntaxBuilder", package: "swift-syntax", condition: .when(traits: ["MacroRouting"])),
+                .product(name: "HTTPTypes", package: "swift-http-types", condition: .when(traits: ["MacroRouting"])),
+                .product(name: "Algorithms", package: "swift-algorithms", condition: .when(traits: ["MacroRouting"])),
             ],
             swiftSettings: swiftSettings
         ),
@@ -180,7 +180,7 @@ let package = Package(
             dependencies: [
                 .target(name: "VaporMacrosPlugin", condition: .when(traits: ["MacroRouting"])),
                 "Vapor",
-                .product(name: "HTTPTypes", package: "swift-http-types"),
+                .product(name: "HTTPTypes", package: "swift-http-types", condition: .when(traits: ["MacroRouting"])),
             ],
             swiftSettings: swiftSettings
         ),

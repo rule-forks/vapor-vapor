@@ -1,3 +1,11 @@
+# vapor-vapor
+
+A fork of [vapor/vapor](https://github.com/vapor/vapor), not finished: its code is still the original's. Not affiliated with vapor.
+
+The original is the work of vapor, under the MIT licence (`LICENSE` and `NOTICES.txt`), and is available at the link above. Take the original until this fork is finished.
+
+## The original's README
+
 <a href="https://discord.gg/vapor">
 
 ![Vapor](https://user-images.githubusercontent.com/1342803/75634175-4876d680-5bd9-11ea-90d6-12c7b6a9ee3f.png)
